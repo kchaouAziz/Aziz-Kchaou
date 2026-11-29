@@ -28,20 +28,20 @@ pipeline {
 
         stage('Stage 2: Build Maven') {
             steps {
-                sh 'mvn clean compile'
+                sh 'mvn -f backend/pom.xml clean compile'
             }
         }
 
         stage('Stage 3: Package') {
             steps {
-                sh 'mvn package -DskipTests'
+                sh 'mvn -f backend/pom.xml package -DskipTests'
             }
         }
 
         stage('Stage 4: Docker Build') {
             steps {
                 sh """
-                    docker build -t ${BACKEND_IMAGE}:${IMAGE_TAG} -t ${BACKEND_IMAGE}:latest -f Dockerfile .
+                    docker build -t ${BACKEND_IMAGE}:${IMAGE_TAG} -t ${BACKEND_IMAGE}:latest -f backend/Dockerfile backend
                     docker build -t ${SQL_IMAGE}:${IMAGE_TAG} -t ${SQL_IMAGE}:latest -f Dockerfile.sql .
                 """
             }
@@ -54,14 +54,14 @@ pipeline {
                     usernameVariable: 'DOCKER_USERNAME',
                     passwordVariable: 'DOCKER_PASSWORD'
                 )]) {
-                    sh """
+                    sh '''
                         echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
-                        docker push ${BACKEND_IMAGE}:${IMAGE_TAG}
-                        docker push ${BACKEND_IMAGE}:latest
-                        docker push ${SQL_IMAGE}:${IMAGE_TAG}
-                        docker push ${SQL_IMAGE}:latest
+                        docker push "${BACKEND_IMAGE}:${IMAGE_TAG}"
+                        docker push "${BACKEND_IMAGE}:latest"
+                        docker push "${SQL_IMAGE}:${IMAGE_TAG}"
+                        docker push "${SQL_IMAGE}:latest"
                         docker logout
-                    """
+                    '''
                 }
             }
         }
