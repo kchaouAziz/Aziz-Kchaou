@@ -16,9 +16,11 @@ class AppTest {
     }
 
     @Test
-    void shouldReturnDefaultGreetingWhenArgsEmpty() {
+    void shouldReturnDefaultGreetingWhenArgsEmptyOrInvalid() {
         assertEquals("Hello World!", App.buildGreeting(new String[]{}));
         assertEquals("Hello World!", App.buildGreeting(null));
+        assertEquals("Hello World!", App.buildGreeting(new String[]{null}));
+        assertEquals("Hello World!", App.buildGreeting(new String[]{"   "}));
     }
 
     @Test
