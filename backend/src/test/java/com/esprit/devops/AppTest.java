@@ -3,14 +3,26 @@ package com.esprit.devops;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Unit test for simple App.
+ * Unit tests for App.
  */
 class AppTest {
 
     @Test
     void shouldRunMainWithoutException() {
         assertDoesNotThrow(() -> App.main(new String[]{}));
+    }
+
+    @Test
+    void shouldReturnDefaultGreetingWhenArgsEmpty() {
+        assertEquals("Hello World!", App.buildGreeting(new String[]{}));
+        assertEquals("Hello World!", App.buildGreeting(null));
+    }
+
+    @Test
+    void shouldReturnCustomGreetingWhenNameProvided() {
+        assertEquals("Hello, Aziz!", App.buildGreeting(new String[]{"  Aziz  "}));
     }
 }
