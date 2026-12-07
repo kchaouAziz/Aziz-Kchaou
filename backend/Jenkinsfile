@@ -36,7 +36,7 @@ pipeline {
 
         stage('Stage 3: Package') {
             steps {
-                sh 'mvn -f backend/pom.xml package -DskipTests'
+                sh 'mvn -f backend/pom.xml test jacoco:report package'
             }
         }
 
@@ -47,7 +47,8 @@ pipeline {
                         mvn -f backend/pom.xml org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                           -Dsonar.projectKey="$SONAR_PROJECT_KEY" \
                           -Dsonar.host.url="$SONAR_HOST_URL" \
-                          -Dsonar.token="$SONAR_TOKEN"
+                          -Dsonar.token="$SONAR_TOKEN" \
+                          -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
                     '''
                 }
             }
